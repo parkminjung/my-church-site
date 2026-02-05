@@ -117,7 +117,7 @@ function SiteHeader() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden gap-6 text-sm font-medium text-slate-700 md:flex">
+        <nav className="hidden flex-1 items-center justify-end gap-6 text-sm font-medium text-slate-700 md:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -127,6 +127,20 @@ function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <div className="ml-8 flex items-center gap-5 md:ml-10 md:gap-6">
+            <Link
+              href="/login"
+              className="border-b-2 border-slate-900 pb-0.5 font-semibold text-slate-900 hover:border-slate-600 hover:text-slate-700"
+            >
+              로그인
+            </Link>
+            <Link
+              href="/signup"
+              className="border-b-2 border-slate-900 pb-0.5 font-semibold text-slate-900 hover:border-slate-600 hover:text-slate-700"
+            >
+              회원가입
+            </Link>
+          </div>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -175,6 +189,22 @@ function SiteHeader() {
                     {item.label}
                   </Link>
                 ))}
+                <div className="mt-2 flex flex-col gap-1 border-t border-slate-100 pt-2">
+                  <Link
+                    href="/login"
+                    onClick={closeMenu}
+                    className="border-b-2 border-slate-900 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                  >
+                    로그인
+                  </Link>
+                  <Link
+                    href="/signup"
+                    onClick={closeMenu}
+                    className="border-b-2 border-slate-900 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                  >
+                    회원가입
+                  </Link>
+                </div>
               </div>
             </div>
           </nav>
